@@ -1,0 +1,238 @@
+#:kivy 2.3.1
+#:import dp kivy.metrics.dp
+
+<NeedCard@MDCard>:
+    icon: 'heart'
+    amount: 0
+    caption: 'Життя'
+
+    style: "elevated"
+    orientation: 'vertical'
+    padding: dp(10)
+    spacing: dp(4)
+    radius: [dp(16)]
+    MDBoxLayout:
+        MDIcon:
+            icon: root.icon
+        MDLabel:
+            text: str(root.amount)
+            font_style: 'Title'
+            halign: 'right'
+            bold: True
+    MDLinearProgressIndicator:
+        value: root.amount
+        max: 100
+        size_hint_y: None
+        height: dp(5)
+    MDLabel:
+        text: root.caption
+        font_style: 'Body'
+        size_hint_y: None
+        height: dp(20)
+
+<HomeScreen>:
+    # Фонове зображення
+    Image:
+        source: 'assets/bg.jpg'
+        fit_mode: 'cover'
+        pos: 0,0
+        size_hint: None, None
+        size: root.size
+
+    
+
+    # Зображення кота (рівно в лежанку)
+    Image:
+        id: pet
+        source: app.pet_source
+        fit_mode: 'contain'
+        pos_hint: {'center_x': 0.5, 'center_y': 0.42}
+        size_hint: (0.8, 0.5)
+
+    # Верхня панель (Ім'я та Монети)
+    MDBoxLayout:
+        orientation: 'vertical'
+        size_hint: (0.9, None)
+        height: dp(150)
+        pos_hint: {'center_x': 0.5, 'top': 0.95}
+        spacing: dp(10)
+        MDBoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: dp(50)
+            spacing: dp(10)
+            MDCard:
+                padding: dp(12), dp(5)
+                style: "filled"
+                MDIcon:
+                    icon: 'paw'
+                    pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+                MDLabel:
+                    text: app.pet_name
+                    font_style: 'Title'
+                    halign: 'center'
+            MDCard:
+                padding: dp(12), dp(5)
+                style: "filled"
+                size_hint_x: None
+                width: dp(100)
+                MDIcon:
+                    icon: 'bitcoin'
+                    pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+                MDLabel:
+                    text: str(app.coins)
+                    font_style: 'Title'
+                    halign: 'center'
+                    bold: True
+        
+        # Картки потреб (Енергія, Ситість, Щастя)
+        MDBoxLayout:
+            orientation: 'horizontal'
+            spacing: dp(8)
+            NeedCard:
+                caption: 'Енергія'
+                amount: app.energy
+                icon: 'lightning-bolt'
+            NeedCard:
+                caption: 'Ситість'
+                amount: app.fullness
+                icon: 'food-apple'
+            NeedCard:
+                caption: 'Щастя'
+                amount: app.happiness
+                icon: 'heart'
+
+    MDBoxLayout:
+        orientation: "vertical"
+        pos_hint: {"center_x": 0.5, "y": 0}
+        spacing: dp(10)
+        size_hint: 0.8, None
+        height: dp(150)
+        # Хмаринка з повідомленням (слова кота)
+        MDCard:
+            size_hint: (0.8, None)
+            height: dp(50)
+            pos_hint: {'center_x': 0.5, 'center_y': 0.68}
+            padding: dp(10)
+            style: "elevated"
+            radius: [dp(15)]
+            MDLabel:
+                text: app.message
+                halign: 'center'
+                valign: 'center'
+                font_style: 'Body'
+
+<GameScreen>:
+     # Фонове зображення
+    Image:
+        source: 'assets/bg.jpg'
+        fit_mode: 'cover'
+        pos: 0,0
+        size_hint: None, None
+        size: root.size
+
+     # Верхня панель (Ім'я та Монети)
+    MDBoxLayout:
+        orientation: 'vertical'
+        size_hint: (0.9, None)
+        height: dp(150)
+        pos_hint: {'center_x': 0.5, 'top': 0.95}
+        spacing: dp(10)
+        MDBoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: dp(50)
+            spacing: dp(10)
+            MDCard:
+                padding: dp(12), dp(5)
+                style: "filled"
+                MDIcon:
+                    icon: 'paw'
+                    pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+                MDLabel:
+                    text: app.pet_name
+                    font_style: 'Title'
+                    halign: 'center'
+            MDCard:
+                padding: dp(12), dp(5)
+                style: "filled"
+                size_hint_x: None
+                width: dp(100)
+                MDIcon:
+                    icon: 'bitcoin'
+                    pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+                MDLabel:
+                    text: str(app.coins)
+                    font_style: 'Title'
+                    halign: 'center'
+                    bold: True
+
+
+        MDBoxLayout:
+            orientation: 'vertical'
+            padding: dp(20)
+            spacing: dp(20)
+            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+            size_hint: (0.8, 0.6)
+            
+          
+            MDLabel:
+                text: "Тисни на кнопку, щоб заробити монети та розважити кота!"
+                font_style: 'Body'
+                halign: 'center'
+
+    FloatLayout:
+        Button:
+            text: ""
+            background_normal: "assets/cat.png"
+            background_down: "assets/catclick.png"
+            background_color: 1, 1, 1, 1
+            border: 0, 0, 0, 0
+            on_release: app.earn_coin()
+            fit_mode: 'contain'
+            pos_hint: {'center_x': 0.5, 'center_y': 0.42}
+            size_hint: (0.8, 0.5)
+
+<ShopScreen>:
+    MDBoxLayout:
+        orientation: 'vertical'
+        MDLabel:
+            text: "Магазин у розробці..."
+            halign: 'center'
+            font_style: 'Headline'
+
+# Головний контейнер додатку
+MDBoxLayout:
+    orientation: 'vertical'
+    md_bg_color: app.theme_cls.backgroundColor
+    
+    ScreenManager: 
+        id: screens
+        HomeScreen:
+            name: 'home'
+        GameScreen:
+            name: 'game'
+        ShopScreen:
+            name: 'shop'    
+     
+    MDNavigationBar:
+        on_switch_tabs: app.on_switch_tabs(*args)
+
+        MDNavigationItem:
+            active: True
+            MDNavigationItemIcon:
+                icon: "home"
+            MDNavigationItemLabel:
+                text: "Дім"
+
+        MDNavigationItem:
+            MDNavigationItemIcon:
+                icon: "gamepad-variant"
+            MDNavigationItemLabel:
+                text: "Гра"
+
+        MDNavigationItem:
+            MDNavigationItemIcon:
+                icon: "shopping"
+            MDNavigationItemLabel:
+                text: "Магазин"
